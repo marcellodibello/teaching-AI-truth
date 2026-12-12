@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Turn the syllabus Markdown into the course web page.
+
+You don't need to run this yourself: GitHub runs it every time you push.
+To preview on your own computer (optional): pip install markdown, then
+    python3 build.py
+and open _site/index.html in a browser.
+
+How the Markdown becomes the page
+  # Title                  first top-level heading = the page title
+  (lines under the title)  the small subtitle under it
+  # Section name           every other top-level heading = a section,
+                           with its own link in the top bar
+  ## Unit II — Truth       inside a section: a unit divider
+  ## Wk 5 - Feb 9, 2027    inside a section: a week ("label - date");
+  **Week title**           the first bold line under it is the week's title
+  ## Anything else         an ordinary sub-heading
+A section that contains weeks starts with an "at a glance" list of them,
+and each week ends with links to the previous and next week.
+"""
+import html
+import re
+import shutil
+from pathlib import Path
+
+import markdown
+
+HERE = Path(__file__).resolve().parent
+SOURCE = HERE / "Syllabus_v2.md"   # the syllabus file to publish
+OUT = HERE / "_site"
+
+UNIT_RE = re.compile(r"^Unit\s+(\S+)\s*[—–-]\s*(.+)$")
+WEEK_RE = re.compile(r"^(.+?)\s+[-–—]\s+(.+)$")
+
+
+def md(text):
+    return markdown.markdown(text, extensions=["smarty", "tables", "sane_lists"])
+
+
+def slug(text, used):
+    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "section"
+    base, n = s, 2
+    while s in used:
+        s, n = f"{base}-{n}", n + 1
+    used.add(s)
+    return s
+
+
+def split_on(text, level):
+    """Split Markdown into (heading, body) chunks at headings of one level."""
+    marker = "#" * level + " "
+    chunks, head, buf = [], None, []
+    in_code = False
+    for line in text.splitlines():
+        if line.startswith("```"):
+            in_code = not in_code
+        if not in_code and line.startswith(marker):
+            chunks.append((head, "\n".join(buf)))
+            head, buf = line[len(marker):].strip(), []
+        else:
+            buf.append(line)
+    chunks.append((head, "\n".join(buf)))
+    return chunks
+
+
+def short_date(d):
+    return re.sub(r",?\s*\d{4}$", "", d)
+
+
+def label_text(label):
+    m = re.match(r"^Wk\s*(\d+)$", label, re.I)
+    return f"Week {m.group(1)}" if m else label
+
+
+def week_body(body):
+    """Pull out the bold title line; style the reading-list labels."""
+    m = re.search(r"^\*\*(.+?)\*\*(.*)$", body, flags=re.M)
+    title, rest = "", body
+    if m:
+        title = m.group(1).strip()
+        extra = m.group(2).strip()
+        rest = (extra + "\n" if extra else "") + body[m.end():]
+    h = md(rest)
+    h = re.sub(r"<p><em>([^<]*readings[^<]*)</em></p>", r'<h4>\1</h4>', h, flags=re.I)
+    h = re.sub(r"(<h4>Additional[^<]*</h4>\s*)<ul>", r'\1<ul class="extra">', h)
+    return title, h
+
+
+def build_section(name, body, used):
+    sid = slug(name, used)
+    parts = split_on(body, 2)
+    intro = md(parts[0][1])
+    weeks, blocks = [], []
+    for head, text in parts[1:]:
+        u = UNIT_RE.match(head)
+        w = WEEK_RE.match(head)
+        if u:
+            blocks.append(("unit", u.group(1), u.group(2).strip()))
+        elif w:
+            title, h = week_body(text)
+            wk = {"label": label_text(w.group(1).strip()), "date": w.group(2).strip(),
+                  "title": title, "html": h, "id": slug(w.group(1), used)}
+            m = re.search(r"\d+", wk["label"])
+            wk["num"] = m.group(0) if m else "–"
+            weeks.append(wk)
+            blocks.append(("week", wk))
+        else:
+            blocks.append(("sub", head, md(text)))
+
+    out = [f'<section class="sec" id="{sid}"><h2 class="sec-title">{html.escape(name)}</h2>{intro}']
+    if weeks:
+        # "at a glance" list, grouped by unit
+        groups, cur = [], ["", []]
+        for b in blocks:
+            if b[0] == "unit":
+                if cur[1] or cur[0]:
+                    groups.append(cur)
+                cur = [f"{b[1]} · {b[2]}", []]
+            elif b[0] == "week":
+                cur[1].append(b[1])
+        groups.append(cur)
+        g = []
+        for gname, ws in groups:
+            if not ws:
+                continue
+            items = "".join(
+                f'<li><a href="#{w["id"]}"><span class="n">{w["num"]}</span>'
+                f'<span class="t">{html.escape(w["title"] or w["label"])}</span>'
+                f'<span class="d">{html.escape(short_date(w["date"]))}</span></a></li>'
+                for w in ws)
+            head = f"<h3>{html.escape(gname)}</h3>" if gname else ""
+            g.append(f'<div class="glance-group">{head}<ul>{items}</ul></div>')
+        out.append(f'<nav class="glance" aria-label="Weeks at a glance">{"".join(g)}</nav>')
+
+    for i, b in enumerate(blocks):
+        if b[0] == "unit":
+            nums = []
+            for nb in blocks[i + 1:]:
+                if nb[0] == "unit":
+                    break
+                if nb[0] == "week" and nb[1]["num"].isdigit():
+                    nums.append(nb[1]["num"])
+            rng = f"Weeks {nums[0]}–{nums[-1]}" if len(nums) > 1 else (f"Week {nums[0]}" if nums else "")
+            out.append(f'<div class="unit"><span>Unit {html.escape(b[1])} — {html.escape(b[2])}</span><small>{rng}</small></div>')
+        elif b[0] == "sub":
+            out.append(f"<h3 class=\"sub\">{html.escape(b[1])}</h3>{b[2]}")
+        else:
+            w = b[1]
+            k = weeks.index(w)
+            prev = weeks[k - 1] if k > 0 else None
+            nxt = weeks[k + 1] if k + 1 < len(weeks) else None
+            pn = (
+                '<nav class="pn">'
+                + (f'<a href="#{prev["id"]}">← {html.escape(prev["label"])}</a>' if prev else "<span></span>")
+                + f'<a class="up" href="#{sid}">All weeks ↑</a>'
+                + (f'<a href="#{nxt["id"]}">{html.escape(nxt["label"])} →</a>' if nxt else "<span></span>")
+                + "</nav>")
+            out.append(
+                f'<article class="wk" id="{w["id"]}">'
+                f'<div class="meta"><span class="lab">{html.escape(w["label"])}</span>'
+                f'<span class="date">{html.escape(w["date"])}</span></div>'
+                f'<div class="body"><h3 class="wk-title">{html.escape(w["title"])}</h3>{w["html"]}{pn}</div>'
+                "</article>")
+    out.append("</section>")
+    return sid, "".join(out)
+
+
+def main():
+    text = SOURCE.read_text(encoding="utf-8")
+    chunks = split_on(text, 1)
+    used = set()
+    title, subtitle = "Syllabus", ""
+    sections, nav = [], []
+    first = True
+    for head, body in chunks:
+        if head is None:
+            continue
+        if first:
+            title, subtitle, first = head, md(body), False
+            continue
+        sid, h = build_section(head, body, used)
+        sections.append(h)
+        nav.append(f'<a href="#{sid}">{html.escape(head)}</a>')
+
+    page = (HERE / "template.html").read_text(encoding="utf-8")
+    full = re.sub(r"\s*[—–-]\s*Syllabus.*$", "", title)
+    main_title, _, tagline = full.partition(": ")
+    page = (page.replace("{{title}}", html.escape(main_title))
+                .replace("{{tagline}}", html.escape(tagline))
+                .replace("{{subtitle}}", subtitle)
+                .replace("{{nav}}", "".join(nav))
+                .replace("{{content}}", "".join(sections)))
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    (OUT / "index.html").write_text(page, encoding="utf-8")
+    shutil.copy(HERE / "style.css", OUT / "style.css")
+    (OUT / ".nojekyll").write_text("")
+    print(f"Built {OUT / 'index.html'}: {len(nav)} sections")
+
+
+if __name__ == "__main__":
+    main()

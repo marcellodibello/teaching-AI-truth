@@ -1,0 +1,110 @@
+/* Course page style: calm editorial. Archivo for headings and labels,
+   Source Serif for reading text, deep ink-blue accent.
+   To change the accent colour, edit --accent below. */
+:root {
+  --accent: #1f3a8a;
+  --accent-soft: #c7d2ee;
+  --ink: #151515;
+  --text: #2a2a2a;
+  --grey: #737373;
+  --faint: #a3a3a3;
+  --rule: #e6e6e6;
+  --bg: #ffffff;
+  --bar-h: 58px;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 16px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Archivo", system-ui, -apple-system, sans-serif; }
+a { color: inherit; }
+
+/* top bar */
+.bar {
+  position: sticky; top: 0; z-index: 10; height: var(--bar-h);
+  display: flex; align-items: center; gap: 20px; padding: 0 max(36px, calc((100vw - 1100px) / 2));
+  background: rgba(255, 255, 255, .95); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+}
+.brand { font-weight: 750; font-stretch: 115%; font-size: 14px; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+.links { display: flex; gap: 4px; margin-left: auto; }
+.links a { font-weight: 550; font-size: 14px; color: #444; text-decoration: none; padding: 8px 10px; white-space: nowrap; }
+.links a:hover { color: var(--ink); }
+.links a.cur { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+.menu-btn { display: none; margin-left: auto; font: 600 13px "Archivo", sans-serif; color: var(--ink); background: #fff; border: 1px solid var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+
+/* page */
+main { max-width: 1100px; margin: 0 auto; padding: 72px 36px 140px; }
+main > * { max-width: 880px; }
+.hero h1 { margin: 0; font-weight: 750; font-stretch: 118%; letter-spacing: -.03em; line-height: .98; font-size: clamp(40px, 6vw, 62px); text-wrap: balance; }
+.hero .tagline { margin: 12px 0 0; font-size: clamp(19px, 2.2vw, 23px); font-weight: 500; letter-spacing: -.01em; color: var(--ink); }
+.hero .tagline:empty { display: none; }
+.hero .sub { margin-top: 14px; color: var(--grey); font-size: 15px; }
+.hero .sub p { margin: 0; }
+.hero .sub code { font-size: .92em; }
+
+.sec { padding-top: 88px; }
+.sec-title { margin: 0 0 8px; font-weight: 750; font-stretch: 115%; font-size: 34px; letter-spacing: -.02em; line-height: 1; }
+.sec > p, .sec > ul, .sec > ol { color: var(--text); max-width: 700px; font-family: var(--serif); font-size: 18px; line-height: 1.6; }
+.sec h3.sub { margin: 36px 0 8px; font-weight: 700; font-stretch: 108%; font-size: 21px; letter-spacing: -.01em; }
+
+/* weeks at a glance */
+.glance { margin-top: 28px; columns: 2; column-gap: 40px; }
+.glance-group { break-inside: avoid; margin-bottom: 26px; }
+.glance h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 650; }
+.glance ul { list-style: none; margin: 0; padding: 0; }
+.glance a { display: flex; gap: 12px; text-decoration: none; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 14.5px; line-height: 1.35; }
+.glance a:hover .t { color: var(--accent); }
+.glance .n { color: var(--faint); min-width: 20px; font-variant-numeric: tabular-nums; }
+.glance .d { margin-left: auto; padding-left: 10px; color: var(--faint); white-space: nowrap; font-size: 12.5px; }
+
+/* units and weeks */
+.unit { margin: 64px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--ink); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.unit span { font-weight: 700; font-stretch: 112%; font-size: 20px; letter-spacing: -.01em; }
+.unit small { font-size: 12px; color: var(--grey); font-weight: 550; white-space: nowrap; }
+.wk { display: grid; grid-template-columns: 130px 1fr; gap: 0 32px; padding: 30px 0 4px; }
+.wk + .wk { border-top: 1px solid var(--rule); }
+.wk .meta { padding-top: 6px; font-size: 13px; line-height: 1.4; color: var(--grey); font-weight: 550; }
+.wk .meta .lab { display: block; color: var(--accent); font-weight: 700; }
+.wk-title { margin: 0 0 14px; font-weight: 700; font-stretch: 108%; letter-spacing: -.015em; line-height: 1.12; font-size: 27px; }
+.wk .body > p { margin: 0 0 14px; color: var(--text); font-family: var(--serif); font-size: 19px; line-height: 1.6; }
+.wk .body h4 { margin: 24px 0 6px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .1em; font-weight: 650; color: var(--grey); }
+.wk .body ul { list-style: none; margin: 0 0 8px; padding: 0; }
+.wk .body li { padding: 5px 0; font-family: var(--serif); font-size: 17.5px; line-height: 1.5; }
+.wk .body li p { margin: 0; }
+.wk .body ul.extra li { font-size: 16.5px; color: #555; padding: 3px 0; }
+.wk .body a { text-decoration: underline; text-decoration-color: var(--accent-soft); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.wk .body a:hover { text-decoration-color: var(--accent); color: var(--accent); }
+.pn { display: flex; justify-content: space-between; gap: 10px; margin: 20px 0 10px; font-size: 13px; font-weight: 600; }
+.wk .body .pn a { text-decoration: none; padding: 6px 0; color: var(--ink); }
+.wk .body .pn a:hover { color: var(--accent); }
+.wk .body .pn .up { color: var(--grey); }
+
+/* phones */
+@media (max-width: 760px) {
+  :root { --bar-h: 54px; }
+  .bar { padding: 0 16px; gap: 8px; }
+  .menu-btn { display: block; }
+  .links { display: none; }
+  body.menu-open .links {
+    display: block; position: fixed; top: var(--bar-h); left: 0; right: 0; margin: 0;
+    background: #fff; border-bottom: 1px solid var(--ink); box-shadow: 0 18px 30px rgba(0, 0, 0, .08); padding: 8px 20px 18px;
+  }
+  body.menu-open .links a { display: block; padding: 12px 0; font-size: 20px; font-weight: 700; font-stretch: 110%; color: var(--ink); border-bottom: 1px solid var(--rule); box-shadow: none; }
+  main { padding: 44px 20px 120px; }
+  .sec { padding-top: 64px; }
+  .sec-title { font-size: 28px; }
+  .glance { columns: 1; }
+  .unit { margin-top: 48px; }
+  .wk { grid-template-columns: 1fr; }
+  .wk .meta { display: flex; gap: 10px; padding: 0 0 6px; }
+  .wk .meta .lab { display: inline; }
+  .wk-title { font-size: 23px; }
+  .wk .body > p { font-size: 18px; }
+  .wk .body li { font-size: 16.5px; }
+  .wk .body ul.extra li { font-size: 15.5px; }
+  .sec > p, .sec > ul, .sec > ol { font-size: 17px; }
+}
+@media print {
+  .bar, .pn, .glance { display: none; }
+  .sec { padding-top: 24px; }
+}
