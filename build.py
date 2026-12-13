@@ -278,7 +278,77 @@ def main():
     (OUT / "index.html").write_text(page, encoding="utf-8")
     shutil.copy(HERE / "style.css", OUT / "style.css")
     (OUT / ".nojekyll").write_text("")
+    build_extra_pages(settings, brand, version)
     print(f"Built {OUT / 'index.html'}: {len(nav)} sections")
+
+
+EXTRA_PAGE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap">
+<link rel="stylesheet" href="../style.css?v={version}">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">{emblem}</span><span class="name">{brand}</span></a>
+  <nav class="links" aria-label="Back"><a href="{back}">&larr; Back to the syllabus</a></nav>
+</header>
+<main>
+<section class="sec"><h2 class="sec-title">{title}</h2>{body}</section>
+</main>
+</body>
+</html>
+"""
+
+
+def build_extra_pages(settings, brand, version):
+    """Turn each Markdown file in assignments/ into its own page.
+
+    A file may start with a small settings block, e.g.
+        ---
+        week: Wk 3
+        ---
+    so that "Back to the syllabus" returns to that week. The first "# " heading
+    is the page title. Other files in assignments/ (PDFs, images) are copied as they are.
+    """
+    src = HERE / "assignments"
+    if not src.is_dir():
+        return
+    dest = OUT / "assignments"
+    dest.mkdir()
+    emblem = HERE / "emblem.svg"
+    logo = emblem.read_text(encoding="utf-8") if emblem.exists() else ""
+    for f in sorted(src.iterdir()):
+        if f.name.startswith("."):
+            continue
+        if f.suffix.lower() != ".md":
+            shutil.copy(f, dest / f.name)
+            continue
+        text = f.read_text(encoding="utf-8")
+        meta = {}
+        m = re.match(r"---\s*\n(.*?)\n---\s*\n", text, flags=re.S)
+        if m:
+            for line in m.group(1).splitlines():
+                k, sep, v = line.partition(":")
+                if sep:
+                    meta[k.strip().lower()] = v.strip()
+            text = text[m.end():]
+        title = f.stem
+        h = re.search(r"^# (.+)$", text, flags=re.M)
+        if h:
+            title = h.group(1).strip()
+            text = text[:h.start()] + text[h.end():]
+        back = "../index.html"
+        if meta.get("week"):
+            back += "#" + re.sub(r"[^a-z0-9]+", "-", meta["week"].lower()).strip("-")
+        page = EXTRA_PAGE.format(title=html.escape(title), version=version, emblem=logo,
+                                 brand=html.escape(brand), back=back, body=md(text))
+        (dest / (f.stem + ".html")).write_text(page, encoding="utf-8")
 
 
 if __name__ == "__main__":
