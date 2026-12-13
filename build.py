@@ -7,17 +7,24 @@ To preview on your own computer (optional): pip install markdown, then
 and open _site/index.html in a browser.
 
 How the Markdown becomes the page
+  ---                      optional settings block at the very top;
+  short title: ...         "short title" is the label at the top left of the bar;
+  meets: / room: /         course details shown under the title, with icons
+  instructor: / email: /
+  office hours:
+  ---
   # Title                  first top-level heading = the page title
   (lines under the title)  the small subtitle under it
   # Section name           every other top-level heading = a section,
                            with its own link in the top bar
   ## Unit II — Truth       inside a section: a unit divider
-  ## Wk 5 - Feb 9, 2027    inside a section: a week ("label - date");
+  ## Wk 5 - Feb 9, 2027    inside a section: a week ("Wk/Week/Exam ... - date");
   **Week title**           the first bold line under it is the week's title
   ## Anything else         an ordinary sub-heading
 A section that contains weeks starts with an "at a glance" list of them,
 and each week ends with links to the previous and next week.
 """
+import hashlib
 import html
 import re
 import shutil
@@ -30,11 +37,25 @@ SOURCE = HERE / "Syllabus_v2.md"   # the syllabus file to publish
 OUT = HERE / "_site"
 
 UNIT_RE = re.compile(r"^Unit\s+(\S+)\s*[—–-]\s*(.+)$")
-WEEK_RE = re.compile(r"^(.+?)\s+[-–—]\s+(.+)$")
+WEEK_RE = re.compile(r"^((?:Wk|Week|Exam|Final)\b.*?)\s+[-–—]\s+(.+)$", re.I)
+
+
+LIST_ITEM = re.compile(r"^\s{0,3}(?:[-*+]|\d+[.)])\s+")
+
+
+def loosen_lists(text):
+    """Allow a list to start right under a line of text (as on GitHub)."""
+    out, prev = [], ""
+    for line in text.splitlines():
+        if LIST_ITEM.match(line) and prev.strip() and not LIST_ITEM.match(prev) and not prev.startswith((" ", "\t")):
+            out.append("")
+        out.append(line)
+        prev = line
+    return "\n".join(out)
 
 
 def md(text):
-    return markdown.markdown(text, extensions=["smarty", "tables", "sane_lists"])
+    return markdown.markdown(loosen_lists(text), extensions=["smarty", "tables", "sane_lists"])
 
 
 def slug(text, used):
@@ -165,8 +186,47 @@ def build_section(name, body, used):
     return sid, "".join(out)
 
 
+# course details shown under the title, with a small icon each
+# (any of these lines in the settings block; leave one out to hide it)
+ICONS = {
+    "meets": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "room": '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    "instructor": '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    "email": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    "office hours": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+}
+LABELS = {"meets": "Meets", "room": "Room", "instructor": "Instructor", "email": "Email", "office hours": "Office hours"}
+
+
+def info_list(settings):
+    items = []
+    for key, icon in ICONS.items():
+        value = settings.get(key)
+        if not value:
+            continue
+        text = html.escape(value)
+        if key == "email" and "@" in value:
+            text = f'<a href="mailto:{html.escape(value)}">{text}</a>'
+        svg = (f'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
+               f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg>')
+        items.append(f'<li>{svg}<span class="k">{LABELS[key]}</span><span class="v">{text}</span></li>')
+    return f'<ul class="info">{"".join(items)}</ul>' if items else ""
+
+
 def main():
     text = SOURCE.read_text(encoding="utf-8")
+    # optional settings block at the very top of the file, e.g.
+    #   ---
+    #   short title: PHI 420/555 · Spring 2027
+    #   ---
+    settings = {}
+    m = re.match(r"---\s*\n(.*?)\n---\s*\n", text, flags=re.S)
+    if m:
+        for line in m.group(1).splitlines():
+            key, sep, value = line.partition(":")
+            if sep:
+                settings[key.strip().lower()] = value.strip()
+        text = text[m.end():]
     chunks = split_on(text, 1)
     used = set()
     title, subtitle = "Syllabus", ""
@@ -183,13 +243,22 @@ def main():
         nav.append(f'<a href="#{sid}">{html.escape(head)}</a>')
 
     page = (HERE / "template.html").read_text(encoding="utf-8")
+    # stamp the stylesheet link with a version, so browsers never use an old copy
+    version = hashlib.md5((HERE / "style.css").read_bytes()).hexdigest()[:8]
+    page = page.replace('href="style.css"', f'href="style.css?v={version}"')
     full = re.sub(r"\s*[—–-]\s*Syllabus.*$", "", title)
     main_title, _, tagline = full.partition(": ")
-    page = (page.replace("{{title}}", html.escape(main_title))
+    brand = settings.get("short title") or main_title   # label at the top left of the bar
+    page_info = info_list(settings)
+    page = (page.replace("{{brand}}", html.escape(brand))
+                .replace("{{title}}", html.escape(main_title))
                 .replace("{{tagline}}", html.escape(tagline))
+                .replace("{{info}}", page_info)
                 .replace("{{subtitle}}", subtitle)
                 .replace("{{nav}}", "".join(nav))
                 .replace("{{content}}", "".join(sections)))
+    emblem = HERE / "emblem.svg"   # the picture beside the title; delete the file to show none
+    page = page.replace("{{emblem}}", emblem.read_text(encoding="utf-8") if emblem.exists() else "")
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()

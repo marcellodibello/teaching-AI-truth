@@ -1,11 +1,78 @@
-# Teaching Machines Truth: AI, Honesty, and Human Values — Syllabus v2 (draft)
+---
+short title: PHI 420/555 · Spring 2027
+meets: Tuesdays, 1:00–4:00 pm
+room: TBA
+instructor: Marcello Di Bello
+email: mdibello@asu.edu
+office hours: TBA
+---
 
-*Arizona State University · Spring 2027 · Tuesdays*
-*Draft started 11 Dec 2026. Built step by step from `Syllabus_v2_Working_Notes.md`; the first draft stays in `01_Syllabus.md`.*
+# Teaching AI about Truth and Other Values 
+
+*Arizona State University · Spring 2027*
 
 
+
+# Overview
+
+## Course Description
+
+Chatbots powered by large language models can now answer questions, give advice, and act on our behalf. They can do all that because they have been *taught* human language, ordinary facts, historical facts, math and science, and more. They have also been taught something about the importance of truth and other human values, what is often called *AI alignment* to human values. This seminar examines how that alignment happens and whether it can succeed at all. How have we been teaching truth and other human values to large language models?  Are they likely to behave in accordance with those values or could they misbehave? Who decides which values we should teach large language models? How can we avoid the risks of misalignment? 
+
+##  Objectives
+
+This course is meant for advanced undergraduates and graduate students. You will become familiar with current debates in philosophy and computer science on AI alignment to human values. By the end of the seminar, you will be able to:
+
+1. Explain how  AI systems acquire their dispositions (pretraining, human feedback, constitutions/specifications) in non-technical language.
+2. Distinguish failures of truthfulness, such as lying, deception, bullshit, hallucination, miscalibration, and sycophancy.
+3. Assess the problem of value alignment: why it is hard to write down what we want, and what goes wrong when we try to align AI to human values.
+4. Run small assessments of AI systems, and interpret the results.
+5. Produce an original argument or artifact (paper, evaluation, specification, or curriculum) on the question of how AI should align to human values.
+
+## Course Materials
+
+Readings and other course materials are available on this website.  Course materials are divided into “primary” and “additional”. You are only expected to study the primary ones, but I recommend that you have a look at the additional materials for at least one or two weeks.
+
+There is no textbook, but these two references can be useful as a guide:
+ - bla bla
+ - bla bla
+
+# Assignments
+
+## Participation
+
+Please attend class regularly and participate (**10% of your grade**). This is a “seminar style” course. You are expected to take an active role in the discussions. Please study the assigned materials **before class** and be ready to discuss them.
+
+## Written assignments
+
+You should write ten pass/fail AI assessment exercises, one pass/fail take-home exam, and three graded essays or a research paper (**90% of your grade**).
+
+### (a) AI assessment exercises 
+
+Every week please write a **one-page AI assessment** that relates to one of the papers assigned for that week. Unless otherwise noted, the assessment should describe: (a) the specific AI tool you assessed and how it works; (b) how you used the AI tool, along with positive or negative behaviors you encountered; (c) what readings prompted you to undertake the particular AI assessment.   
+
+Submit your assessment each week through Canvas **before the beginning of class**. You should receive a PASS in **at least ten assessments**, or else a full letter grade will be subtracted from your final grade: A would become B; B would become C; etc.
+
+### (b) Exam
+
+You will take an exam that tests your understanding of the basics of neural networks and large language models. The exam is **take-home** and **pass/fail**.
+
+### (c) Three essays - option 1
+
+There will be three main graded assignments for this course, **5 pages each**.
+
+**I**. Write a **critical essay** that outlines the key strategies of AI alignment to human values.  Your essay should begin with a summary of the key strategies and how they work (1-2 pages). After that, you should pick the AI alignment strategy you find most promising and explain why (1-2 pages). Finally, you should think about a toy example, say a stylized  case study of your creation, that illustrates why the AI alignment strategy you picked could still go wrong (1-2 pages). Please draw from the readings and demonstrate thoughtful engagement with them.
+
+**II**. After doing independent research, identify a case study of AI seriously misbehaving. The first part of your essay (1-2 pages) should describe informally what happened, as accurately and precisely as possible. The second part (3-4 pages) should assess whether any of the AI alignment strategies could have avoided the problem, and if not, why not.
+
+**III**. Write a **philosophical argumentative essay** that examines the topic “AI Alignment: Opportunities and Challenges”. In examining this topic, you should draw from the course readings though I do not expect you to cover all of them. You may (but need not) build on the case study you discussed in your second essay. Your essay can be primarily negative, e.g., you argue that the challenges are insurmountable. Your essay can also be more positive, e.g., you describe the challenges and propose ways to address them.
+
+### (d) Research paper or artifact - option 2
+
+If you are a grad student or advanced undergrad with research experience, you may combine the three 5 page essays into one **15-20 page** research paper or artifact. The research paper or artifact should engage closely with a subset of the course materials including the additional ones. It is neither necessary nor recommended that you use materials outside those already included in the course materials.
+
+_Please come talk to me before you start working on the research paper._
 # Schedule
-
 
 ## Wk 1 - Jan 12, 2027
 
@@ -284,7 +351,10 @@ Last class meeting. We return to the course's opening question and to Hart's dis
 
 - No new readings. Re-read Hart (Wk 1) and one required text of your choice from earlier in the term.
 
-## Exam week - May 4, 2027
+# Policies
 
-**Optional: final presentations** (depending on the exam schedule)
+## Title IX
 
+Title IX is a federal law that provides that no person be excluded on the basis of sex from participation in, be denied benefits of, or be subjected to discrimination under any education program or activity. Both Title IX and university policy make clear that sexual violence and harassment based on sex is prohibited. An individual who believes they have been subjected to sexual violence or harassed on the basis of sex can seek support, including counseling and academic support, from the university. If you or someone you know has been harassed on the basis of sex or sexually assaulted, you can find information and resources at [https://sexualviolenceprevention.asu.edu/faqs](https://sexualviolenceprevention.asu.edu/faqs).
+
+As a mandated reporter, I am obligated to report any information I become aware of regarding alleged acts of sexual discrimination, including sexual violence and dating violence. ASU Counseling Services, [https://eoss.asu.edu/counseling](https://eoss.asu.edu/counseling) is available if you wish to discuss any concerns confidentially and privately. ASU online students may access 360 Life Services, [https://goto.asuonline.asu.edu/success/online-resources.html](https://goto.asuonline.asu.edu/success/online-resources.html).
