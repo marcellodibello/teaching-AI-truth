@@ -11,7 +11,7 @@
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="#top">{{brand}}</a>
+  <a class="brand" href="#top"><span class="logo" aria-hidden="true">{{emblem}}</span><span class="name">{{brand}}</span></a>
   <nav class="links" id="links" aria-label="Sections">{{nav}}</nav>
   <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="links">Menu</button>
 </header>
@@ -21,9 +21,8 @@
       <h1>{{title}}</h1>
       <p class="tagline">{{tagline}}</p>
       <div class="sub">{{subtitle}}</div>
-      {{info}}
     </div>
-    <div class="emblem" id="emblem" aria-hidden="true">{{emblem}}</div>
+    {{info}}
   </div>
   {{content}}
 </main>
@@ -54,13 +53,6 @@
   window.addEventListener('scroll', mark, { passive: true });
   mark();
 
-  // keep the emblem exactly as tall as the title (on wider screens)
-  var h1 = document.querySelector('.hero h1'), em = document.getElementById('emblem');
-  function fitEmblem() { em.style.height = window.innerWidth > 760 ? h1.getBoundingClientRect().height + 'px' : ''; }
-  fitEmblem();
-  window.addEventListener('resize', fitEmblem);
-  if (window.ResizeObserver) new ResizeObserver(fitEmblem).observe(h1);
-  if (document.fonts) document.fonts.ready.then(fitEmblem);
 })();
 </script>
 </body>

@@ -1,8 +1,9 @@
 ---
 short title: PHI 420/555 · Spring 2027
-meets: Tuesdays, 1:30–4:00 pm
+meets: Tu, 1:30–4:00 pm
 room: Tempe, COOR 3301
 instructor: Marcello Di Bello
+website: https://www.marcellodibello.com
 email: mdibello@asu.edu
 office hours: After class or by appointment
 ---
@@ -31,11 +32,9 @@ This course is meant for advanced undergraduates and graduate students. You will
 
 ## Course Materials
 
-Readings and other course materials are available on this website.  They are divided into “primary” and “additional”. You are only expected to study the primary ones, but I recommend that you have a look at the additional materials for at least one or two weeks.
-
-There is no textbook, but these references can be useful as a guide:
- - bla bla
- - bla bla
+Readings and other course materials are available on this website.  They are divided into “primary” and “additional”. You are only expected to study the primary ones, but I recommend that you have a look at the additional materials for at least one or two weeks. There is no textbook, but these references can be useful as a guide:
+ - Melanie Mitchell (2019), *Artificial Intelligence: A Guide for Thinking Humans* (2019)
+ - Brian Christian (2020). *The Alignment Problem: Machine Learning and Human Values*
 
 # Assignments
 

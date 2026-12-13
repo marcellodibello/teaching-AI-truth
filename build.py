@@ -198,19 +198,32 @@ ICONS = {
 LABELS = {"meets": "Meets", "room": "Room", "instructor": "Instructor", "email": "Email", "office hours": "Office hours"}
 
 
+# Which details share a line, and which keep a visible label.
+INFO_ROWS = [["meets", "room"], ["instructor", "email"], ["office hours"]]
+SHOW_LABEL = {"instructor", "office hours"}
+
+
 def info_list(settings):
-    items = []
-    for key, icon in ICONS.items():
-        value = settings.get(key)
-        if not value:
-            continue
-        text = html.escape(value)
-        if key == "email" and "@" in value:
-            text = f'<a href="mailto:{html.escape(value)}">{text}</a>'
-        svg = (f'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
-               f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg>')
-        items.append(f'<li>{svg}<span class="k">{LABELS[key]}</span><span class="v">{text}</span></li>')
-    return f'<ul class="info">{"".join(items)}</ul>' if items else ""
+    rows = []
+    for keys in INFO_ROWS:
+        items = []
+        for key in keys:
+            value = settings.get(key)
+            if not value:
+                continue
+            text = html.escape(value)
+            if key == "email" and "@" in value:
+                text = f'<a href="mailto:{html.escape(value)}">{text}</a>'
+            if key == "instructor" and settings.get("website"):
+                text = f'<a href="{html.escape(settings["website"])}">{text}</a>'
+            svg = (f'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
+                   f'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[key]}</svg>')
+            label = (f'<span class="k">{LABELS[key]}:</span> ' if key in SHOW_LABEL
+                     else f'<span class="sr">{LABELS[key]}: </span>')
+            items.append(f'<span class="item" title="{LABELS[key]}">{svg}{label}<span class="v">{text}</span></span>')
+        if items:
+            rows.append(f'<li>{"".join(items)}</li>')
+    return f'<ul class="info">{"".join(rows)}</ul>' if rows else ""
 
 
 def main():
@@ -257,7 +270,7 @@ def main():
                 .replace("{{subtitle}}", subtitle)
                 .replace("{{nav}}", "".join(nav))
                 .replace("{{content}}", "".join(sections)))
-    emblem = HERE / "emblem.svg"   # the picture beside the title; delete the file to show none
+    emblem = HERE / "emblem.svg"   # the small logo in the top bar; delete the file to show none
     page = page.replace("{{emblem}}", emblem.read_text(encoding="utf-8") if emblem.exists() else "")
     if OUT.exists():
         shutil.rmtree(OUT)
