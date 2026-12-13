@@ -1,10 +1,10 @@
 ---
 short title: PHI 420/555 · Spring 2027
-meets: Tuesdays, 1:00–4:00 pm
-room: TBA
+meets: Tuesdays, 1:30–4:00 pm
+room: Tempe, COOR 3301
 instructor: Marcello Di Bello
 email: mdibello@asu.edu
-office hours: TBA
+office hours: After class or by appointment
 ---
 
 # Teaching AI about Truth and Other Values 
@@ -17,23 +17,23 @@ office hours: TBA
 
 ## Course Description
 
-Chatbots powered by large language models can now answer questions, give advice, and act on our behalf. They can do all that because they have been *taught* human language, ordinary facts, historical facts, math and science, and more. They have also been taught something about the importance of truth and other human values, what is often called *AI alignment* to human values. This seminar examines how that alignment happens and whether it can succeed at all. How have we been teaching truth and other human values to large language models?  Are they likely to behave in accordance with those values or could they misbehave? Who decides which values we should teach large language models? How can we avoid the risks of misalignment? 
+Chatbots powered by large language models (LLMs) can now answer questions, give advice, and act on our behalf. They can do all that because they have been *taught* - or, more specifically, *trained on* - human language, ordinary facts, math and science, and more. They have also been taught something about the importance of truth and other human values, or in other words, they have been *aligned to* human values. This seminar examines how AI alignment to human values is carried out and whether it can succeed at all. Some question we will explore are: How have we been teaching truth and other human values to large language models? Do we know that they will behave in accordance with those values? Who decides which values we should teach large language models? How can we avoid the risks of misalignment? 
 
 ##  Objectives
 
 This course is meant for advanced undergraduates and graduate students. You will become familiar with current debates in philosophy and computer science on AI alignment to human values. By the end of the seminar, you will be able to:
 
-1. Explain how  AI systems acquire their dispositions (pretraining, human feedback, constitutions/specifications) in non-technical language.
+1. Explain how AI systems acquire their dispositions by means of pretraining, fine tuning, and reinforcement learning in non-technical language.
 2. Distinguish failures of truthfulness, such as lying, deception, bullshit, hallucination, miscalibration, and sycophancy.
-3. Assess the problem of value alignment: why it is hard to write down what we want, and what goes wrong when we try to align AI to human values.
+3. Assess the challenges of aligning AI to human values.
 4. Run small assessments of AI systems, and interpret the results.
-5. Produce an original argument or artifact (paper, evaluation, specification, or curriculum) on the question of how AI should align to human values.
+5. Produce an original argument or artifact on AI alignment to human values.
 
 ## Course Materials
 
-Readings and other course materials are available on this website.  Course materials are divided into “primary” and “additional”. You are only expected to study the primary ones, but I recommend that you have a look at the additional materials for at least one or two weeks.
+Readings and other course materials are available on this website.  They are divided into “primary” and “additional”. You are only expected to study the primary ones, but I recommend that you have a look at the additional materials for at least one or two weeks.
 
-There is no textbook, but these two references can be useful as a guide:
+There is no textbook, but these references can be useful as a guide:
  - bla bla
  - bla bla
 
@@ -45,11 +45,11 @@ Please attend class regularly and participate (**10% of your grade**). This is a
 
 ## Written assignments
 
-You should write ten pass/fail AI assessment exercises, one pass/fail take-home exam, and three graded essays or a research paper (**90% of your grade**).
+You should write ten pass/fail AI assessment exercises, one pass/fail exam, and three graded essays or a research project (**90% of your grade**).
 
 ### (a) AI assessment exercises 
 
-Every week please write a **one-page AI assessment** that relates to one of the papers assigned for that week. Unless otherwise noted, the assessment should describe: (a) the specific AI tool you assessed and how it works; (b) how you used the AI tool, along with positive or negative behaviors you encountered; (c) what readings prompted you to undertake the particular AI assessment.   
+Every week please write a **one-page AI assessment** that relates to one of the papers assigned for that week. Unless otherwise noted, the assessment should describe: (a) the specific AI tool you assessed and how it works; (b) how you used the AI tool, along with positive or negative behaviors you encountered; and (c) short summary of the weekly reading that prompted you to pick the particular AI tool. 
 
 Submit your assessment each week through Canvas **before the beginning of class**. You should receive a PASS in **at least ten assessments**, or else a full letter grade will be subtracted from your final grade: A would become B; B would become C; etc.
 
@@ -78,7 +78,7 @@ _Please come talk to me before you start working on the research paper._
 
 **Introduction**
 
-Can we teach AI systems to follow epistemic and moral norms, such as being truthful and avoiding harm? We introduce H. L. A. Hart's distinction between the external point of view (observing that a rule is followed) and the internal point of view (accepting a rule as a reason, with a "critical reflective attitude"). The question that runs through the course: do models track reasons, or only mimic them?
+Can we teach AI systems to follow epistemic and moral norms, such as being truthful, being response to evidence and avoiding harm to others? We introduce H. L. A. Hart's distinction between the external point of view (observing that a rule is followed) and the internal point of view (accepting a rule as a reason, with a "critical reflective attitude"). The question that runs through the course: are models genuinely responsive to reasons, or do they only mimic the appropriate behavior?
 
 *Key readings and materials*
 
