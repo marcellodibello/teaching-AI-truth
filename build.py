@@ -22,7 +22,10 @@ How the Markdown becomes the page
   **Week title**           the first bold line under it is the week's title
   ## Anything else         an ordinary sub-heading
 A section that contains weeks starts with an "at a glance" list of them,
-and each week ends with links to the previous and next week.
+and each week ends with links to the previous and next week. A sidebar follows
+the reader down the schedule with every week, its date and what is due.
+  Due: First essay         inside a week: a deadline, shown in the week and in the
+  Due Feb 19: First essay  sidebar (add a day if it is not the day of class)
 """
 import hashlib
 import html
@@ -93,16 +96,51 @@ def label_text(label):
     return f"Week {m.group(1)}" if m else label
 
 
+LABEL_LINE = re.compile(r"^\*[^*\s][^*]*\*\s*$")
+EMPTY_BULLET = re.compile(r"^\s*[-*+]\s*$")
+
+
+def separate_labels(text):
+    """Give each label line (a line that is all *italic*) a paragraph of its own,
+    whether or not there is a blank line around it, and drop empty bullets."""
+    out = []
+    for line in text.splitlines():
+        if EMPTY_BULLET.match(line):
+            continue
+        out += ["", line.strip(), ""] if LABEL_LINE.match(line) else [line]
+    return "\n".join(out)
+
+
+# A deadline: a line of its own in a week, "Due: First essay" or "Due Feb 19: First essay".
+DUE_LINE = re.compile(r"^\**Due(?:\s+([^:*]+?))?\s*:\**\s*(.+?)\s*$", re.M)
+
+
+def timeline_notes(title, body):
+    """Short notes shown under a week in the schedule sidebar."""
+    notes = []
+    if re.search(r"no class", title, re.I):
+        notes.append(("off", "No class"))
+    if re.search(r"^\*Exercise[^*]*\*\s*$", body, flags=re.M | re.I):
+        notes.append(("ex", "Exercise due"))
+    for day, what in DUE_LINE.findall(body):
+        what = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", what).replace("*", "").rstrip(".")
+        notes.append(("due", f"{what} due" + (f" {day}" if day else "")))
+    return notes
+
+
 def week_body(body):
-    """Pull out the bold title line; style the reading-list labels."""
+    """Pull out the bold title line; turn every label line into the same small heading."""
     m = re.search(r"^\*\*(.+?)\*\*(.*)$", body, flags=re.M)
     title, rest = "", body
     if m:
         title = m.group(1).strip()
         extra = m.group(2).strip()
         rest = (extra + "\n" if extra else "") + body[m.end():]
-    h = md(rest)
-    h = re.sub(r"<p><em>([^<]*readings[^<]*)</em></p>", r'<h4>\1</h4>', h, flags=re.I)
+    due = "".join(
+        f'<p class="due"><span>Due{" " + html.escape(day) if day else ""}</span> {re.sub("^<p>|</p>$", "", md(what))}</p>'
+        for day, what in DUE_LINE.findall(rest))
+    h = due + md(separate_labels(DUE_LINE.sub("", rest)))
+    h = re.sub(r"<p><em>([^<]*)</em></p>", r"<h4>\1</h4>", h)
     h = re.sub(r"(<h4>Additional[^<]*</h4>\s*)<ul>", r'\1<ul class="extra">', h)
     return title, h
 
@@ -120,7 +158,8 @@ def build_section(name, body, used):
         elif w:
             title, h = week_body(text)
             wk = {"label": label_text(w.group(1).strip()), "date": w.group(2).strip(),
-                  "title": title, "html": h, "id": slug(w.group(1), used)}
+                  "title": title, "html": h, "id": slug(w.group(1), used),
+                  "notes": timeline_notes(title, text)}
             m = re.search(r"\d+", wk["label"])
             wk["num"] = m.group(0) if m else "–"
             weeks.append(wk)
@@ -153,6 +192,17 @@ def build_section(name, body, used):
             g.append(f'<div class="glance-group">{head}<ul>{items}</ul></div>')
         out.append(f'<nav class="glance" aria-label="Weeks at a glance">{"".join(g)}</nav>')
 
+        # sidebar that follows you down the schedule: every week, its date and what is due
+        rows = "".join(
+            f'<li><a href="#{w["id"]}" title="{html.escape(w["title"])}">'
+            f'<span class="w">{html.escape(w["label"])}</span><span class="d">{html.escape(short_date(w["date"]))}</span>'
+            + "".join(f'<small class="{kind}">{html.escape(note)}</small>' for kind, note in w["notes"])
+            + "</a></li>"
+            for w in weeks)
+        out.append('<div class="weeks"><aside class="side"><nav id="timeline" aria-label="Weeks and deadlines">'
+                   f'<ul>{rows}</ul></nav></aside>'
+                   '<button class="side-btn" id="side-btn" aria-expanded="false" aria-controls="timeline">Weeks</button>')
+
     for i, b in enumerate(blocks):
         if b[0] == "unit":
             nums = []
@@ -182,7 +232,7 @@ def build_section(name, body, used):
                 f'<span class="date">{html.escape(w["date"])}</span></div>'
                 f'<div class="body"><h3 class="wk-title">{html.escape(w["title"])}</h3>{w["html"]}{pn}</div>'
                 "</article>")
-    out.append("</section>")
+    out.append("</div></section>" if weeks else "</section>")
     return sid, "".join(out)
 
 

@@ -32,7 +32,7 @@ This course is meant for advanced undergraduates and graduate students. You will
 Readings and other course materials are available on this website. They are divided into “primary” and “additional”. You are only expected to study the primary ones, but I recommend that you have a look at the additional materials for a few weeks of your choice. There is no textbook, but these references can be useful as a guide:
  - Melanie Mitchell, *Artificial Intelligence: A Guide for Thinking Humans* (2019)
  - Brian Christian, *The Alignment Problem: Machine Learning and Human Values* (2020)
- - Yudkowsky and Soares,*If Anyone Builds it, Anyone Dies* (2026)
+ - Yudkowsky and Soares, *If Anyone Builds It, Everyone Dies* (2025)
 # Assignments
 
 ## Participation
@@ -45,7 +45,7 @@ You should complete short pass/fail exercises, take one pass/fail exam, and writ
 
 ### (a) Pass/Fail Exercises
 
-There will a few short exercises tied to some of the readings. They are meant to get you to engage closely with some of the readings before we discuss them in class. The exercise will vary from week to week, for example, testing one of the reading's claims on a current AI model, or rerunning an experiment that a paper documents and tracking the results. **Each exercise is linked in the schedule below, in the week it is due.**
+There will be a few short exercises tied to some of the readings. They are meant to get you to engage closely with some of the readings before we discuss them in class. The exercise will vary from week to week, for example, testing one of the reading's claims on a current AI model, or rerunning an experiment that a paper documents and tracking the results. **Each exercise is linked in the schedule below, in the week it is due.**
 
 Submit your work through Canvas **before the beginning of class** on the day it is due. You should receive a PASS in **all exercises**, or else a full letter grade will be subtracted from your final grade: A would become B; B would become C; etc.
 
@@ -75,7 +75,7 @@ _Please come talk to me before you start working on the research paper._
 ## Wk 1 - Jan 12, 2027
 
 **Introduction**
-What does it mean to align AI to human values? Can we teach AI systems to follow epistemic and moral norms, such as being truthful and avoiding harm to others? A recurrent question in the course is whether models genuinely obey norms (the "internal point of view" using HLA Hart's terminology), or only mimic the right behavior (the "external point of view"). To understand how AI works, we will start by discussing simple examples of neutral networks such as the perceptron. 
+What does it mean to align AI to human values? Can we teach AI systems to follow epistemic and moral norms, such as being truthful and avoiding harm to others? A recurrent question in the course is whether models genuinely obey norms (the "internal point of view" using HLA Hart's terminology), or only mimic the right behavior (the "external point of view"). To understand how AI works, we will start by discussing simple examples of neural networks such as the perceptron. 
 
 *Primary readings and materials*
 - IBM, [What is AI Alignment?](https://www.ibm.com/think/topics/ai-alignment) (2026)
@@ -87,9 +87,9 @@ What does it mean to align AI to human values? Can we teach AI systems to follow
 *Tools to play around with*
 - [Backpropagation Step by Step](05_Technical_Foundations/interactive/backprop_step_by_step.html) 
 - [Gradient Descent Playground](05_Technical_Foundations/interactive/gradient_descent_playground.html) 
-- 
+
 *Additional readings and materials*
-- Ji et al, [AI Alignment: A Contemporary Survey](https://arxiv.org/abs/2310.19852) (2025), focus on §1 Introduction, especially the RICE framework: Robustness, Interpretability, Controllability, Ethics
+- Ji et al., [AI Alignment: A Contemporary Survey](https://arxiv.org/abs/2310.19852) (2025), focus on §1 Introduction, especially the RICE framework: Robustness, Interpretability, Controllability, Ethics
 
 ## Wk 2 - Jan 19, 2027
 
@@ -99,7 +99,7 @@ Machines can learn from examples by adjusting their parameters (weights). After 
 *Primary readings and materials*
 - Mitchell, *Artificial Intelligence: A Guide for Thinking Humans* (2019)
 	- Ch. 4: "Who, What, When, Where, Why" (on convolutional neural networks)  
-	- Ch. 6: "A Closer Look at Machine that Learn" (on the limits of machines that learn, including unexpected cases and fooling neural networks)
+	- Ch. 6: "A Closer Look at Machines That Learn" (on the limits of machines that learn, including unexpected cases and fooling neural networks)
 - [Key Ideas of Machine Learning](05_Technical_Foundations/Key_Ideas_of_Machine_Learning.md) (course guide)
 
 *Tools to play around with*
@@ -108,7 +108,7 @@ Machines can learn from examples by adjusting their parameters (weights). After 
 - [Gradient Descent Playground](05_Technical_Foundations/interactive/gradient_descent_playground.html) 
 
 *Additional readings and materials*
-- Mitchell, *Artificial Intelligence* (2019), Ch. 5, "ConvNet and ImageNet"" (on the deep learning breakthrough in image classification)
+- Mitchell, *Artificial Intelligence* (2019), Ch. 5, "ConvNets and ImageNet" (on the deep learning breakthrough in image classification)
 - [Technical Foundations Guide](05_Technical_Foundations/Technical_Foundations_Guide.md), Sections 1–6
 
 *Exercise (due this week)*
@@ -122,7 +122,7 @@ Machines can also learn from rewards rather than from examples. An agent tries a
 *Primary readings and materials*
 - Mitchell, *Artificial Intelligence* (2019)
 	- Ch. 8 "Rewards for Robots" (on reinforcement learning) 
-	- Ch. 9 "Game on" (only the section "Deep Q-learning" which discusses  reinforcement learning combined with neural networks)
+	- Ch. 9 "Game On" (only the section "Deep Q-learning" which discusses  reinforcement learning combined with neural networks)
 - Christian, *The Alignment Problem* (2020)
 	- Introduction (in particular, the boat racing example) 
 	- Ch. 5 "Shaping"
@@ -144,7 +144,7 @@ From images and rewards, we now turn to language. Words are turned into vectors 
 
 *Tools to play around with*
 - Sedhain, ["Feel the AGI: Supervised Fine-Tuning in Your Browser"](https://mesuvash.github.io/blog/2026/sft-demo/): fine-tune a  pretrained model in your browser and compare its answers before and after.
-- Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/): watch GPT-2 model turn a prompt into a prediction of the next word, step by step.
+- Georgia Tech, [Transformer Explainer](https://poloclub.github.io/transformer-explainer/): watch GPT-2 turn a prompt into a prediction of the next word, step by step.
 - Hugging Face, [Write With Transformer](https://banana-projects-transformer-autocomplete.hf.space/): write with older models and see how they continue your text.
 
 *Additional readings and materials*
@@ -179,7 +179,7 @@ Can a system that predicts the next word understand what words mean? Bender and 
 Chatbots state falsehoods with confidence. In legal settings, for example, they invent court cases or cite cases that are real but in support of claims those cases do not make. Why? Kalai et al. at OpenAI see hallucinations as a result of training and evaluation that reward guessing over saying "I don't know". Hicks et al., on the other hand, see the problem as indifference to truth. Fixing hallucinations might require more than better training or fine-tuning.  
 
 *Primary readings and materials*
-- Magesh et al, ["Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools"](https://doi.org/10.1111/jels.12413) (2025). Read §1, §2.2, §3.1–3.2 (answering from what the model learned in training vs. from documents retrieved for the question), §4 (what counts as a hallucination) and §6.2 (examples)
+- Magesh et al., ["Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools"](https://doi.org/10.1111/jels.12413) (2025). Read §1, §2.2, §3.1–3.2 (answering from what the model learned in training vs. from documents retrieved for the question), §4 (what counts as a hallucination) and §6.2 (examples)
 - Kalai et al., ["Why Language Models Hallucinate"](https://openai.com/index/why-language-models-hallucinate/) (OpenAI blog post, 2025)
 - Hicks, Humphries & Slater, ["ChatGPT is bullshit"](https://link.springer.com/article/10.1007/s10676-024-09775-5) (2024)
 
@@ -227,7 +227,7 @@ So far the failures were in what models say. What if language models are given t
 *Additional readings and materials*
 - Bengio, ["Why Are AI Agents Lying, Cheating and Coordinating?"](https://yoshuabengio.org/en/blog/why-are-ai-agents-lying-cheating-and-coordinating) (blog post, Sept 11, 2026)
 - Gabriel, Keeling, Manzini & Evans, ["We Need a New Ethics for a World of AI Agents"](https://doi.org/10.1038/d41586-025-02454-5) (2025) ([free version on arXiv](https://arxiv.org/abs/2509.10289))
-- Hugging Face, ["Security Incident Disclosure "](https://huggingface.co/blog/security-incident-july-2026)  (2026)
+- Hugging Face, ["Security Incident Disclosure"](https://huggingface.co/blog/security-incident-july-2026)  (2026)
 - METR & Redwood Research (Wijk, Cotra & Greenblatt), ["Brief Independent Investigation of Agents' Behavior, Reasoning and Collaboration in the OpenAI / Hugging Face Hacking Incident"](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/) (Aug 2026)
 - Park et al., ["AI Deception: A Survey of Examples, Risks, and Potential Solutions"](https://doi.org/10.1016/j.patter.2024.100988), *Patterns* (2024): introduction and examples (their definition of deception, which does not require that AI systems literally have beliefs)
 - Axios, ["OpenAI Hit with Landmark Lawsuit Following Hugging Face Hack"](https://axios.com/2026/09/29/openai-sued-hugging-face-breach) (Sept 29, 2026): a nonprofit, LASST, sues OpenAI over its agents' actions
