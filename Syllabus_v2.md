@@ -24,12 +24,12 @@ Chatbots powered by large language models (LLMs) can now answer questions, give 
 This course is meant for advanced undergraduates and graduate students. You will become familiar with current debates in philosophy and computer science on AI alignment to human values. By the end of the seminar, you will be able to:
 
 1. Explain in non-technical language how AI systems acquire their dispositions through pretraining, fine-tuning, and reinforcement learning.
-2. Distinguish different failures of truthfulness, such as lying, deception, bullshit, hallucination, miscalibration, and sycophancy.
+2. Distinguish different failures of truthfulness, such as bullshit, hallucination, sycophancy, deception and lying.
 3. Assess strategies for aligning AI to human values, including whose values to choose and how to tell whether systems respond to reasons or only imitate them.
 4. Run small assessments of AI systems and interpret the results.
 ## Course Materials
 
-Readings and other course materials are available on this website. They are divided into “primary” and “additional”. You are only expected to study the primary ones, but I recommend that you have a look at the additional materials for a few weeks of your choice. There is no textbook, but these references can be useful as a guide:
+Readings and other course materials are available on this website. They are divided into “primary” and “additional”. You are only expected to study the primary ones, but I recommend that you have a look at the additional materials for a few weeks of your choice. Although there is no textbook, these references can be useful as a guide:
  - Melanie Mitchell, *Artificial Intelligence: A Guide for Thinking Humans* (2019)
  - Brian Christian, *The Alignment Problem: Machine Learning and Human Values* (2020)
  - Yudkowsky and Soares, *If Anyone Builds It, Everyone Dies* (2025)
@@ -41,33 +41,31 @@ Please attend class regularly and participate (**10% of your grade**). This is a
 
 ## Written assignments
 
-You should complete short pass/fail exercises, take one pass/fail exam, and write three graded essays or engage in a research project (**90% of your grade**).
+You should complete short hands-on exercises (**30% of your grade**), take one pass/fail exam, and write three graded essays or engage in a research project (**60% of your grade**).
 
-### (a) Pass/Fail Exercises
-
-There will be a few short exercises tied to some of the readings. They are meant to get you to engage closely with some of the readings before we discuss them in class. The exercise will vary from week to week, for example, testing one of the reading's claims on a current AI model, or rerunning an experiment that a paper documents and tracking the results. **Each exercise is linked in the schedule below, in the week it is due.**
-
-Submit your work through Canvas **before the beginning of class** on the day it is due. You should receive a PASS in **all exercises**, or else a full letter grade will be subtracted from your final grade: A would become B; B would become C; etc.
-
-### (b) Pass/Fail Exam
+### (a) Pass/Fail Exam
 
 You will take an exam that tests your understanding of the basics of neural networks and large language models. The exam is **pass/fail**. If you fail it, a full letter grade will be subtracted from your final grade: A would become B; B would become C; etc.
 
-### (c) Three essays - option 1
+### (b) Hands-on Exercises
 
-There will be three main graded assignments for this course, **5 pages each** and each worth **30% of your grade**.
+There will be a few hands-on exercises tied to the readings. They are meant to get you to engage closely with some of the readings before we discuss them in class. The exercise will vary from week to week, for example, testing one of the reading's claims on a current AI model, or rerunning an experiment that a paper documents and tracking the results. **Each exercise is linked in the schedule below, in the week it is due.**
 
-**I**. Write an **essay** that critically assesses current strategies for aligning AI to human values.  Your essay should begin with a summary of the key strategies and how they work (1-2 pages). After that, you should pick the AI alignment strategy you find most promising and explain why (1-2 pages). Finally, you should think about a toy example, say a stylized case study of your own creation, that illustrates why the AI alignment strategy you picked could still go wrong (1-2 pages). Please draw from the readings and demonstrate thoughtful engagement with them.
+Submit your work through Canvas **before the beginning of class** on the day it is due. 
 
-**II**. After doing independent research, identify a case study of AI seriously misbehaving. The first part of your essay (1-2 pages) should describe informally what happened, as accurately and precisely as possible. The second part (3-4 pages) should assess whether any of the AI alignment strategies could have avoided the problem, and if not, why not.
+### (c)  Two essays - option 1
 
-**III**. Write a **philosophical argumentative essay** that examines the topic “AI Alignment: Opportunities and Challenges”. In examining this topic, you should draw from the course readings though I do not expect you to cover all of them. You may (but need not) build on the case study you discussed in your second essay. Your essay can be primarily negative, e.g., you argue that the challenges are insurmountable. Your essay can also be more positive, e.g., you describe the challenges and propose ways to address them.
+There will be two essay assignments for this course, **5-7 pages each** and each worth **30% of your grade**.
+
+**I**. After doing independent research, identify a case study of AI seriously misbehaving. The first part of your essay (1-2 pages) should describe informally what happened, as accurately and precisely as possible.  **The case study cannot be one we already discussed extensively in class unless you are going to add substantive new information**. The second part of your essay (3-4 pages) should consider one AI alignment strategies, briefly explain how it works, and then assess whether it could have avoided the problem, and if not, why not. Please draw from the readings and demonstrate thoughtful engagement with them.
+
+**II**. Write a **philosophical argumentative essay** that examines the topic “AI Alignment: Opportunities and Challenges”. In examining this topic, you should draw from the course readings though I do not expect you to cover all of them. You may (but need not) build on the case study you discussed in your earlier essay. Your essay can be primarily negative, e.g., you argue that the challenges are insurmountable. Your essay can also be more positive, e.g., you describe the challenges and propose ways to address them.
 
 ### (d) Research project - option 2
 
-If you are a grad student or advanced undergrad with research experience, you may combine the three 5 page essays into one **15-20 page** research paper or artifact, worth **90% of your grade**. The research paper or artifact should engage closely with a subset of the course materials including the additional ones. It is neither necessary nor recommended that you use materials outside those already included in the course materials.
+If you are a grad student or advanced undergrad with research experience, you may combine the shorter essays into one **15 page** research paper or artifact, worth **60% of your grade**. The research paper or artifact should engage closely with a subset of the course materials including the additional ones. It is neither necessary nor recommended that you use materials outside those already included in the course materials.
 
-_Please come talk to me before you start working on the research paper._
+_Please come talk to me before you start working on the research paper or project._
 # Schedule
 
 ## Unit I — How Machines Learn
